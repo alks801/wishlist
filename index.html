@@ -62,9 +62,6 @@ const shops={
     "wb": "https://www.wildberries.ru/catalog/2497449910/detail.aspx",
     "oz": "https://www.ozon.ru/product/arduino-3402700389/"
   },
-  "ugears": {
-    "wb": "https://www.wildberries.ru/catalog/2267489523/detail.aspx"
-  },
   "organizer": {
     "oz": "https://www.ozon.ru/product/sumochka-dlya-aksessuarov-tomtoc-1-8l-light-t12-organayzer-dlya-kabeley-i-zaryadnyh-ustroystv-ot-6397383433/?at=1lis1SiR1ixFpZqLwmxETSDxJqPLolMH"
   },
@@ -105,8 +102,6 @@ const products=[
 {id:'caliper',cat:'accessories',title:'Электронный штангенциркуль',desc:'Для точных измерений, проектирования и будущей 3D-печати.',q:'электронный цифровой штангенциркуль 150 мм',lo:1099,hi:1706},
 {id:'arduino',cat:'accessories',title:'Набор Arduino или ESP32',desc:'Стартовый комплект с датчиками для инженерных экспериментов.',q:'Arduino ESP32 стартовый набор датчики',lo:2121,hi:3902},
 {id:'johnny',cat:'soul',title:'Портрет Джонни',desc:'Портрет моего бигля на заказ — в классическом художественном стиле.',q:'портрет собаки по фото художник на заказ Москва',custom:true},
-{id:'board',cat:'soul',title:'Настольная игра «Цивилизация»',desc:'Базовая игра на русском языке, чтобы можно было сразу сесть и сыграть.',q:'настольная стратегия Сид Мейер'},
-{id:'ugears',cat:'soul',title:'Механический конструктор Ugears',desc:'Деревянный механический самолёт.',q:'Ugears механический деревянный конструктор',lo:1570,hi:1570}
 ];
 const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('ru-RU'), price=p=>p.lo?`${fmt(p.lo)}${p.hi>p.lo?'–'+fmt(p.hi):''} ₽`:p.id==='bike'?'Цена на Ozon':'';
 function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
