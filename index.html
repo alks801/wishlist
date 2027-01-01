@@ -47,10 +47,6 @@ const shops={
     "wb": "https://www.wildberries.ru/catalog/630968516/detail.aspx",
     "oz": "https://www.ozon.ru/product/massazher-dlya-myshts-xiaomi-massage-gun-2-mjjmq05ym-perkussionnyy-do-25-kg-10-mm-3-skorosti-3-1096168229/"
   },
-  "shoe": {
-    "shop": "Fineshoesing",
-    "url": "https://fineshoesing.ru/catalog/nabory/bazovyy-nabor-dlya-gladkoy-kozhi-saphir/"
-  },
   "driver": {
     "oz": "https://www.ozon.ru/product/otvertka-xiaomi-electric-precision-screwdriver-3984999048/"
   },
@@ -72,7 +68,7 @@ const shops={
 const products=[
 {id:'printer',cat:'tech',title:'3D-принтер Bambu Lab A1 mini-EU',desc:'Хочу печатать собственные модели. Нужна базовая версия без AMS.',q:'Bambu Lab A1 mini 3D принтер без AMS',lo:22926,hi:22926,featured:true,photo:'https://store.bblcdn.eu/s8/default/b26f0fd7cce640baa96b15b5d15604ab/Group48089.png__op__resize%2Cm_lfit%2Cw_640__op__format%2Cf_auto__op__quality%2Cq_80',photoSource:'Bambu Lab',short:'Bambu Lab A1 mini',sub:'Хочу печатать собственные модели.'},
 {id:'bike',hiddenFromCatalog:true,recipient:'Для Светочки · скрыто в общем списке',lo:34000,hi:34000,cat:'sport',title:'Велосипед для города и парков',desc:'Для утренних поездок по парку. Модель по ссылке.',q:'велосипед гибридный городской мужской 28 дюймов',featured:true,photo:'https://cdn.shoplightspeed.com/shops/663013/files/70812449/1652x1652x2/trek-trek-fx-1-stepover-gen-4.jpg',photoSource:'Evolution Bikes; фото для примера',short:'Городской велосипед',sub:'Для утренних поездок в парк.'},
-{id:'raspberry',cat:'tech',title:'Raspberry Pi 5 · 8 GB',desc:'Именно версия на 8 ГБ для домашнего сервера. На Ozon отдельно указан таможенный платёж около 1 600 ₽.',q:'Raspberry Pi 5 8GB комплект охлаждение блок питания',lo:30381,hi:31663},
+{id:'raspberry',hiddenFromCatalog:true,recipient:'Для Светочки · скрыто в общем списке',cat:'tech',title:'Raspberry Pi 5 · 8 GB',desc:'Именно версия на 8 ГБ для домашнего сервера. На Ozon отдельно указан таможенный платёж около 1 600 ₽.',q:'Raspberry Pi 5 8GB комплект охлаждение блок питания',lo:30381,hi:31663},
 {id:'lamp',cat:'tech',title:'Xiaomi Desk Lamp 2',desc:'Светодиодная настольная лампа для рабочего стола.',q:'свет светильник Xiaomi Mijia Desk Lamp 2',lo:5116,hi:5685},
 {id:'massage',cat:'sport',title:'Перкуссионный массажёр',desc:'Компактный массажёр для восстановления после тренировок.',q:'Xiaomi перкуссионный массажер',lo:6894,hi:8807},
 {id:'drift',cat:'experience',title:'Индивидуальный урок дрифта',desc:'Первое занятие с инструктором — попробовать управляемый занос на площадке.',q:'индивидуальный урок дрифта сертификат Москва'},
@@ -80,7 +76,6 @@ const products=[
 {id:'voice',cat:'experience',title:'Постановка голоса',desc:'Индивидуальные занятия с педагогом по сценической речи.',q:'индивидуальная постановка голоса сценическая речь сертификат Москва'},
 {id:'kart',cat:'experience',title:'Картинг с друзьями',desc:'Совместный заезд и время вместе — отличный повод собраться.',q:'картинг подарочный сертификат Москва'},
 {id:'cooking',cat:'experience',title:'Кулинарный мастер-класс',desc:'Научиться чему-нибудь новому: стейки, итальянская или другая кухня.',q:'кулинарный мастер класс подарочный сертификат Москва'},
-{id:'shoe',cat:'accessories',title:'Набор для ухода за обувью Saphir',desc:'Хорошая щётка, крем и средства ухода за кожаной обувью.',q:'Saphir набор для ухода за кожаной обувью',lo:8990,hi:8990},
 {id:'organizer',cat:'accessories',title:'Органайзер tomtoc Light-T12',desc:'Чёрный органайзер на 1,8 л для зарядки ноутбука, мыши и кабелей.',q:'органайзер для проводов и гаджетов',lo:1880,hi:2000},
 {id:'driver',cat:'accessories',title:'Электрическая отвёртка Xiaomi',desc:'Аккумуляторная точная отвёртка с битами.',q:'Xiaomi Mi precision screwdriver электрическая отвертка',lo:3999,hi:3999},
 {id:'caliper',cat:'accessories',title:'Электронный штангенциркуль',desc:'Для точных измерений, проектирования и будущей 3D-печати.',q:'электронный цифровой штангенциркуль 150 мм',lo:1099,hi:1706},
