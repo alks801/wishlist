@@ -66,30 +66,14 @@ const shops={
     "oz": "https://www.ozon.ru/product/sumochka-dlya-aksessuarov-tomtoc-1-8l-light-t12-organayzer-dlya-kabeley-i-zaryadnyh-ustroystv-ot-6397383433/?at=1lis1SiR1ixFpZqLwmxETSDxJqPLolMH"
   },
   "lamp": {
-    "models": [
-      [
-        "Xiaomi Desk Lamp 2",
-        "5 116–5 685 ₽",
-        "https://www.ozon.ru/product/lampa-nastolnaya-svetodiodnaya-xiaomi-mijia-desk-lamp-2-5045898695/"
-      ],
-      [
-        "Xiaomi Desk Lamp 1S",
-        "4 188–4 653 ₽",
-        "https://www.ozon.ru/product/umnaya-nastolnaya-lampa-xiaomi-mi-led-desk-lamp-1s-mjtd01ssyl-3169566731/"
-      ],
-      [
-        "Yeelight Z1 Pro",
-        "3 053–3 100 ₽",
-        "https://www.ozon.ru/product/besprovodnaya-svetodiodnaya-nastolnaya-lampa-yeelight-folding-desk-lamp-z1-pro-2616845927/"
-      ]
-    ]
+    "oz": "https://www.ozon.ru/product/lampa-nastolnaya-svetodiodnaya-xiaomi-mijia-desk-lamp-2-5045898695/"
   }
 };
 const products=[
 {id:'printer',cat:'tech',title:'3D-принтер Bambu Lab A1 mini-EU',desc:'Хочу печатать собственные модели. Нужна базовая версия без AMS.',q:'Bambu Lab A1 mini 3D принтер без AMS',lo:22926,hi:22926,featured:true,photo:'https://store.bblcdn.eu/s8/default/b26f0fd7cce640baa96b15b5d15604ab/Group48089.png__op__resize%2Cm_lfit%2Cw_640__op__format%2Cf_auto__op__quality%2Cq_80',photoSource:'Bambu Lab',short:'Bambu Lab A1 mini',sub:'Хочу печатать собственные модели.'},
 {id:'bike',cat:'sport',title:'Велосипед для города и парков',desc:'Для утренних поездок по парку. Модель по ссылке, размер рамы лучше сверить со мной.',q:'велосипед гибридный городской мужской 28 дюймов',featured:true,photo:'https://cdn.shoplightspeed.com/shops/663013/files/70812449/1652x1652x2/trek-trek-fx-1-stepover-gen-4.jpg',photoSource:'Evolution Bikes; фото для примера',short:'Городской велосипед',sub:'Для утренних поездок в парк.'},
 {id:'raspberry',cat:'tech',title:'Raspberry Pi 5 · 8 GB',desc:'Именно версия на 8 ГБ для домашнего сервера. На Ozon отдельно указан таможенный платёж около 1 600 ₽.',q:'Raspberry Pi 5 8GB комплект охлаждение блок питания',lo:30381,hi:31663},
-{id:'lamp',cat:'tech',title:'Настольная лампа',desc:'Для рабочего стола. Подойдёт одна из трёх моделей на Ozon.',q:'свет светильник Xiaomi Mijia Desk Lamp 2 1S Yeelight Folding Z1 Pro',lo:3053,hi:5685},
+{id:'lamp',cat:'tech',title:'Xiaomi Desk Lamp 2',desc:'Светодиодная настольная лампа для рабочего стола.',q:'свет светильник Xiaomi Mijia Desk Lamp 2',lo:5116,hi:5685},
 {id:'massage',cat:'sport',title:'Перкуссионный массажёр',desc:'Компактный массажёр для восстановления после тренировок.',q:'Xiaomi перкуссионный массажер',lo:6894,hi:8807},
 {id:'drift',cat:'experience',title:'Индивидуальный урок дрифта',desc:'Первое занятие с инструктором — попробовать управляемый занос на площадке.',q:'индивидуальный урок дрифта сертификат Москва'},
 {id:'forge',cat:'experience',title:'Мастер-класс по кузнечному делу',desc:'Сделать что-нибудь своими руками в настоящей кузнице.',q:'кузнечный мастер класс подарочный сертификат Москва'},
@@ -106,8 +90,8 @@ const products=[
 const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('ru-RU'), price=p=>p.lo?`${fmt(p.lo)}${p.hi>p.lo?'–'+fmt(p.hi):''} ₽`:p.id==='bike'?'Цена на Ozon':'';
 function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function link(txt,href,cls,label){let a=el('a',cls,txt);a.href=href;a.target='_blank';a.rel='noopener noreferrer';if(label)a.setAttribute('aria-label',label);return a}
-function shoplinks(p){let c=el('div','links');const offers=shops[p.id];if(offers.models){c.className='models';for(const [model,amount,url] of offers.models){const row=link('',url,'model',model+' — '+amount+' на Ozon');row.append(el('span','',model),el('strong','',amount+' ↗'));c.append(row)}return c}for(const [name,url,style] of [['Wildberries',offers.wb,'wb'],['Ozon',offers.oz,'ozon'],[offers.shop,offers.url,'other']])if(url)c.append(link(name+' ↗',url,'shop '+style,name+' — '+p.title));return c}
-function makeCard(p){let a=el('article','card');a.id=p.id;if(p.id==='lamp')a.className+=' lamp';a.style.setProperty('--wash',washes[p.cat]);let top=el('div','card-top');top.append(el('span','category-label',categories.find(c=>c[0]===p.cat)[1]),el('span','price',price(p)));a.append(top,el('h3','',p.title),el('p','',p.desc));if(shops[p.id])a.append(shoplinks(p));else a.className+=' simple';return a}
+function shoplinks(p){let c=el('div','links');const offers=shops[p.id];for(const [name,url,style] of [['Wildberries',offers.wb,'wb'],['Ozon',offers.oz,'ozon'],[offers.shop,offers.url,'other']])if(url)c.append(link(name+' ↗',url,'shop '+style,name+' — '+p.title));return c}
+function makeCard(p){let a=el('article','card');a.id=p.id;a.style.setProperty('--wash',washes[p.cat]);let top=el('div','card-top');top.append(el('span','category-label',categories.find(c=>c[0]===p.cat)[1]),el('span','price',price(p)));a.append(top,el('h3','',p.title),el('p','',p.desc));if(shops[p.id])a.append(shoplinks(p));else a.className+=' simple';return a}
 function feature(p){let a=el('article','feature');let media=el('div','feature-media');media.style.setProperty('--wash',washes[p.cat]);const fallback=el('span','fallback',p.short);let photo=el('img');photo.src=p.photo;photo.alt=p.cat==='sport'?'Пример гибридного велосипеда':p.short;photo.title='Источник изображения: '+p.photoSource;photo.addEventListener('error',()=>{photo.removeAttribute('src');photo.remove()});photo.addEventListener('load',()=>fallback.hidden=true);media.append(fallback,photo);let info=el('div','feature-info');let foot=el('div','feature-footer');let href=el('a','','↗');href.href='#'+p.id;href.setAttribute('aria-label','Перейти к подарку '+p.title);href.addEventListener('click',()=>{active='all';$('#search').value='';$('#budget').value='all';render();updateTabs()});foot.append(el('strong','',price(p)),href);info.append(el('h3','',p.short),el('p','',p.sub),foot);a.append(media,info);return a}
 let active='all';const buttons=[];function updateTabs(){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===active)))}
 function render(){const q=$('#search').value.trim().toLocaleLowerCase('ru'), b=$('#budget').value;const filtered=products.filter(p=>(active==='all'||p.cat===active)&&(!q||[p.title,p.desc,p.q].join(' ').toLocaleLowerCase('ru').includes(q))&&(b==='all'||(p.lo&&p.lo<=Number(b))));const grid=$('#grid');grid.replaceChildren();filtered.forEach(p=>grid.append(makeCard(p)));if(!filtered.length){let msg=el('div','empty');msg.append(el('strong','','Ничего не нашли'),el('span','','Попробуйте изменить запрос или бюджет.'));grid.append(msg)}$('#count').textContent=filtered.length+' из '+products.length}
